@@ -1,0 +1,19 @@
+# Survey data: large file, do not commit. See data/README.md / data/download.sh.
+data/results.csv
+
+# Editor / OS
+.obsidian/
+.DS_Store
+
+# LaTeX build artifacts
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+
+# Unrelated stray file found in paper/, not part of this project
+paper/New__Overpriced_Sovereign_Bond_Auctions (26).pdf

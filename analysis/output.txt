@@ -1,0 +1,143 @@
+
+======================================================================
+1. Shape and column check
+======================================================================
+Row count:    49191
+Column count: 172
+
+Expected-variable column check:
+  AI-tool use                                   -> 'AISelect': present=True
+  job satisfaction                              -> 'JobSat': present=True
+  years of professional coding experience       -> 'YearsCodePro': present=False
+  primary developer role                        -> 'DevType': present=True
+
+NOTE: 'YearsCodePro' is not present in this survey year's schema. Substituting 'WorkExp' (years of professional work experience) as the closest available proxy for 'years of professional coding experience'. 'YearsCode' (total years coding, including non-professional/hobby time) also exists but measures a different quantity and is reported separately below for comparison, not used as the control variable.
+
+======================================================================
+2. Building the analysis frame
+======================================================================
+Raw rows (selected columns):        49191
+Analysis frame after dropna:         24354
+Rows dropped for missingness:        24837 (50.5% of selected rows)
+
+======================================================================
+3. Mean / median JobSat by AI-use category
+======================================================================
+                                                 mean  median       std  count
+AISelect                                                                      
+No, and I don't plan to                      7.134459     8.0  2.116721   3555
+No, but I plan to soon                       7.123324     8.0  2.056662   1119
+Yes, I use AI tools monthly or infrequently  7.109932     7.0  2.017480   3111
+Yes, I use AI tools weekly                   7.149341     7.0  1.880090   4252
+Yes, I use AI tools daily                    7.297475     8.0  1.951716  12317
+
+======================================================================
+4. OLS regression
+======================================================================
+Specification: JobSat ~ ai_use_bin + WorkExp + C(DevType)
+  coefficient on ai_use_bin = 0.1507
+  SE                        = 0.0326
+  p-value                   = 3.672e-06
+  N                         = 24354
+  R^2                       = 0.0207
+
+======================================================================
+5. Other descriptive statistics worth knowing before writing
+======================================================================
+
+(a) Missingness in raw data for the four key variables:
+  AISelect        missing = 31.5%
+  JobSat          missing = 45.8%
+  WorkExp         missing = 12.8%
+  DevType         missing = 11.2%
+
+(b) AISelect category shares in raw data (incl. missing):
+AISelect
+Yes, I use AI tools daily                      32.3
+NaN                                            31.5
+Yes, I use AI tools weekly                     12.1
+No, and I don't plan to                        11.1
+Yes, I use AI tools monthly or infrequently     9.4
+No, but I plan to soon                          3.7
+Name: proportion, dtype: float64
+
+(c) DevType: top 10 of 32 categories in analysis frame:
+DevType
+Developer, full-stack                            8683
+Developer, back-end                              4520
+Architect, software or solutions                 1726
+Developer, desktop or enterprise applications    1364
+Developer, front-end                             1291
+Developer, mobile                                 928
+Developer, embedded applications or devices       898
+DevOps engineer or professional                   560
+Engineering manager                               556
+Data engineer                                     475
+Name: count, dtype: int64
+  Note: DevType is multi-select free text in this survey -- respondents can list several roles separated by ';', so category counts are not a clean partition.
+
+(d) WorkExp summary (used as the experience control):
+count    24354.000000
+mean        13.603227
+std         10.065851
+min          1.000000
+25%          6.000000
+50%         11.000000
+75%         20.000000
+max        100.000000
+Name: WorkExp, dtype: float64
+
+(e) YearsCode (total years coding, incl. hobby time) for comparison:
+count    24268.000000
+mean        18.214768
+std         11.001981
+min          1.000000
+25%         10.000000
+50%         15.000000
+75%         25.000000
+max        100.000000
+Name: YearsCode, dtype: float64
+
+(f) JobSat overall distribution in the analysis frame:
+count    24354.000000
+mean         7.215858
+std          1.979448
+min          0.000000
+25%          6.000000
+50%          8.000000
+75%          8.000000
+max         10.000000
+Name: JobSat, dtype: float64
+
+(g) Selection signal: does experience predict AI-tool adoption?
+  corr(ai_use_bin, WorkExp) = -0.1204 -- a nonzero correlation here means AI-use and experience are entangled, which is exactly why the OLS control matters and why this is not a causal estimate.
+
+(h) Mean JobSat for the five most common DevType categories:
+                                                   mean  count
+DevType                                                       
+Architect, software or solutions               7.545771   1726
+Developer, full-stack                          7.208914   8683
+Developer, desktop or enterprise applications  7.200147   1364
+Developer, back-end                            7.046903   4520
+Developer, front-end                           7.021689   1291
+
+(i) Top 5 countries by respondent count (raw data, context on sample composition):
+Country
+United States of America                                7233
+Germany                                                 3025
+India                                                   2547
+United Kingdom of Great Britain and Northern Ireland    2042
+France                                                  1409
+Name: count, dtype: int64
+
+Saved summary table to C:\Users\User\Desktop\ai-for-research\02-toy-paper\02-toy-paper\results_table.csv
+
+======================================================================
+6. Figures
+======================================================================
+  Saved C:\Users\User\Desktop\ai-for-research\02-toy-paper\02-toy-paper\paper\figures\fig1_satisfaction_by_ai_use.pdf (exists=True)
+  Saved C:\Users\User\Desktop\ai-for-research\02-toy-paper\02-toy-paper\paper\figures\fig2_years_experience.pdf (exists=True)
+
+======================================================================
+Done
+======================================================================

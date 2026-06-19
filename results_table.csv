@@ -1,0 +1,8 @@
+stat,value
+n_raw,49191.0
+n_analysis,24354.0
+ols_coef_ai_use,0.1507223247253057
+ols_se_ai_use,0.03255197853262893
+ols_p_ai_use,3.6719241409154138e-06
+ols_r2,0.020740402140049574
+ols_n,24354.0
